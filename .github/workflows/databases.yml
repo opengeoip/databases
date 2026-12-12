@@ -4,6 +4,8 @@ on:
   repository_dispatch:
     types:
       - catalog
+  schedule:
+    - cron: "47 13,17,21 * * *"
   workflow_dispatch:
     inputs:
       force:
@@ -27,9 +29,31 @@ defaults:
     shell: bash
 
 jobs:
+  check:
+    name: Check
+    if: github.repository_owner == 'opengeoip'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      build: ${{ steps.check.outputs.build }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # The scheduled runs only retry a day whose build failed or never started.
+      - id: check
+        run: |
+          build=true
+          if [ "${GITHUB_EVENT_NAME}" = schedule ] && gh release view "$(date -u +%Y.%-m.%-d)" --repo "${GITHUB_REPOSITORY}" > /dev/null 2>&1; then
+            build=false
+          fi
+          echo "build=${build}" >> "${GITHUB_OUTPUT}"
+
   publish:
     name: Publish
-    if: github.repository_owner == 'opengeoip'
+    needs: check
+    if: needs.check.outputs.build == 'true'
     runs-on: ubuntu-26.04
     timeout-minutes: 90
     permissions:
@@ -62,7 +86,7 @@ jobs:
           key: data-${{ github.run_id }}
           restore-keys: data-
       - name: Fetch
-        run: tool/geoip-builder fetch || tool/geoip-builder fetch
+        run: tool/geoip-builder fetch
         env:
           PEERINGDB_API_KEY: ${{ secrets.PEERINGDB_API_KEY }}
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -291,6 +315,7 @@ jobs:
   notify:
     name: Notify
     needs:
+      - check
       - publish
       - image
     if: always() && github.repository_owner == 'opengeoip'

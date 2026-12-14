@@ -6,8 +6,8 @@ Country right for 95.71 % of IPv4 and 94.61 % of IPv6 RIPE Atlas probes, with th
 |---|---|---|
 | Access (Cable/DSL/ISP) | 99.03 % (4762) | 99.16 % (2389) |
 | Transit (NSP) | 95.71 % (2912) | 92.25 % (1678) |
-| Content and hosting | 81.71 % (1126) | 84.07 % (772) |
-| Other | 94.78 % (957) | 93.16 % (775) |
+| Content and hosting | 81.71 % (1126) | 84.09 % (773) |
+| Other | 94.78 % (957) | 93.15 % (774) |
 | Not in PeeringDB | 96.18 % (1886) | 97.83 % (736) |
 
 | Continent | IPv4 | IPv6 |

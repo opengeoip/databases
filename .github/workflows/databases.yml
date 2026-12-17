@@ -85,6 +85,8 @@ jobs:
           path: data
           key: data-${{ github.run_id }}
           restore-keys: data-
+      - name: Refresh the AFRINIC files
+        run: gh release download seed-afrinic --repo opengeoip/geofeeds --dir data --pattern '*afrinic*' --clobber
       - name: Fetch
         run: tool/geoip-builder fetch
         env:

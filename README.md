@@ -1,21 +1,21 @@
-# Accuracy on 2026-12-23
+# Accuracy on 2026-12-24
 
-Country right for 96.88 % of IPv4 and 95.66 % of IPv6 RIPE Atlas probes, with the number of probe addresses in brackets:
+Country right for 96.94 % of IPv4 and 95.61 % of IPv6 RIPE Atlas probes, with the number of probe addresses in brackets:
 
 | Network | IPv4 | IPv6 |
 |---|---|---|
-| Access (Cable/DSL/ISP) | 98.97 % (4839) | 99.25 % (2399) |
-| Transit (NSP) | 96.68 % (2921) | 95.69 % (1672) |
-| Content and hosting | 90.65 % (1187) | 84.91 % (782) |
-| Other | 95.73 % (961) | 93.15 % (788) |
-| Not in PeeringDB | 96.33 % (1882) | 97.99 % (745) |
+| Access (Cable/DSL/ISP) | 98.97 % (4846) | 99.21 % (2406) |
+| Transit (NSP) | 96.69 % (2929) | 95.64 % (1674) |
+| Content and hosting | 90.98 % (1198) | 84.57 % (784) |
+| Other | 95.95 % (963) | 93.27 % (788) |
+| Not in PeeringDB | 96.41 % (1892) | 98.00 % (750) |
 
 | Continent | IPv4 | IPv6 |
 |---|---|---|
-| Africa | 92.57 % (323) | 91.61 % (155) |
-| Asia | 94.51 % (1494) | 91.30 % (736) |
-| Europe | 97.46 % (7169) | 95.92 % (4064) |
-| North America | 98.09 % (2037) | 98.00 % (1002) |
-| Oceania | 96.73 % (367) | 97.16 % (211) |
-| South America | 92.75 % (400) | 96.33 % (218) |
+| Africa | 92.90 % (324) | 91.56 % (154) |
+| Asia | 94.49 % (1488) | 91.23 % (741) |
+| Europe | 97.54 % (7200) | 95.87 % (4070) |
+| North America | 98.10 % (2050) | 98.01 % (1006) |
+| Oceania | 96.73 % (367) | 97.13 % (209) |
+| South America | 92.73 % (399) | 95.95 % (222) |
 

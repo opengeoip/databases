@@ -5,7 +5,8 @@ on:
     types:
       - catalog
   schedule:
-    - cron: "47 13,17,21 * * *"
+    # GitHub starts these hours late, and one that starts after midnight UTC builds the next day.
+    - cron: "47 10,14,18 * * *"
   workflow_dispatch:
     inputs:
       force:

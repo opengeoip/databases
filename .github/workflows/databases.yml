@@ -86,8 +86,10 @@ jobs:
           path: data
           key: data-${{ github.run_id }}
           restore-keys: data-
+      - name: Refresh the AFRINIC files
+        run: gh release download seed-afrinic --repo opengeoip/geofeeds --dir data --pattern '*afrinic*' --clobber
       - name: Fetch
-        run: tool/geoip-builder fetch
+        run: tool/geoip-builder fetch --max-stale-days 7
         env:
           PEERINGDB_API_KEY: ${{ secrets.PEERINGDB_API_KEY }}
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
